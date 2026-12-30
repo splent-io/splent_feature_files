@@ -1,0 +1,88 @@
+[build-system]
+requires = ["setuptools>=80.3.1", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "splent_feature_files"
+version = "0.0.0"
+readme = "README.md"
+requires-python = ">=3.13"
+license = "LGPL-3.0-or-later"
+license-files = ["COPYING", "COPYING.LESSER"]
+
+dependencies = [
+    "splent_framework>=1.50.0",
+]
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+exclude = ["*.tests", "*.tests.*"]
+
+[tool.setuptools.package-data]
+"splent_io.splent_feature_files" = [
+    "assets/vendor/**/LICENSE*",
+    "assets/vendor/**/*.LICENSE*",
+    "assets/vendor/**/NOTICE*",
+    "assets/vendor/**/notices.txt",
+    "assets/vendor/**/license.md",
+    "assets/js/**/LICENSE*",
+    "assets/js/**/*.LICENSE*",
+    "assets/js/**/NOTICE*",
+    "assets/js/**/notices.txt",
+    "assets/js/**/license.md",
+]
+
+[tool.splent]
+cli_version = "1.98.0"
+
+[tool.splent.contract]
+description = "The files of anything in the product: its owner says who sees them, who changes them and which it takes"
+archetype = "full"
+
+[tool.splent.contract.provides]
+routes     = ["/attachments/<int:file_id>", "/attachments/<int:file_id>/delete", "/attachments/<key>/<int:item_id>"]
+blueprints = ["files_bp"]
+models     = ["StoredFile"]
+commands   = ["sweep"]
+hooks      = ["target.page"]
+services   = ["FilesService"]
+signals    = []
+translations = ["es"]
+docker     = []
+
+[tool.splent.contract.provides.commands_help]
+sweep = { usage = "[OPTIONS]", help = "Delete the files that have been in the trash FILES_TRASH_DAYS days." }
+
+[tool.splent.contract.requires]
+features = ["auth"]
+env_vars = ["FILES_EXTENSIONS", "FILES_MAX_FILES", "FILES_MAX_SIZE", "FILES_TRASH_DAYS"]
+signals  = ["user-deleting"]
+
+[tool.splent.contract.extensible]
+services  = ["FilesService"]
+templates = []
+models    = ["StoredFile"]
+hooks     = ["target.page"]
+routes    = true
+
+[tool.splent.config]
+# The most anything takes. The owner of each thing may ask for less, never
+# for more.
+FILES_EXTENSIONS = ["*"]
+FILES_MAX_SIZE = "20M"
+FILES_MAX_FILES = 20
+# How long a deleted file stays in the trash.
+FILES_TRASH_DAYS = 30
+
+[tool.splent.config_schema]
+FILES_EXTENSIONS = { type = "list", pattern = "\\*|\\.?[A-Za-z0-9][A-Za-z0-9._-]*", bind = "derivation", help = "The types of file taken, as [\"pdf\", \"odt\"]. [\"*\"] takes any." }
+FILES_MAX_SIZE = { type = "size", front = "request_size", bind = "derivation", uvl = true, help = "Largest file, as 20M, 1G or a number of bytes. 0 means no limit." }
+FILES_MAX_FILES = { type = "int", min = 1, bind = "derivation", help = "Most files a thing may have." }
+FILES_TRASH_DAYS = { type = "int", min = 0, bind = "deploy", help = "Days a deleted file can still be recovered from the trash." }
+
+[tool.splent.schedule]
+sweep = { command = "sweep", cron = "40 3 * * *", timeout = 1800, help = "Delete for good what has been in the trash long enough." }

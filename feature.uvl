@@ -1,0 +1,6 @@
+// What a product chooses about the files of its things. Every node stands
+// for a value of [tool.splent.config], with uvl = true in config_schema.
+features
+	files {org 'splent-io', package 'splent_feature_files'}
+		mandatory
+			Integer files_max_mb {param 'FILES_MAX_SIZE'}

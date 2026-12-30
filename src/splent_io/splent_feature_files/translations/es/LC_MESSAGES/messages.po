@@ -1,0 +1,100 @@
+# Spanish translations for PROJECT.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the PROJECT project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PROJECT VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-30 19:49+0000\n"
+"PO-Revision-Date: 2026-12-30 19:49+0000\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: es\n"
+"Language-Team: es <LL@li.org>\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n != 0 && n % 1000000 == 0"
+" ? 1 : 2);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: src/splent_io/splent_feature_files/routes.py:48
+msgid "Choose a file first."
+msgstr "Elige antes un fichero."
+
+#: src/splent_io/splent_feature_files/routes.py:53
+#, python-format
+msgid "%(name)s added."
+msgstr "Se ha añadido %(name)s."
+
+#: src/splent_io/splent_feature_files/routes.py:83
+#, python-format
+msgid "%(name)s removed."
+msgstr "Se ha quitado %(name)s."
+
+#: src/splent_io/splent_feature_files/routes.py:105
+msgid "The file"
+msgstr "El fichero"
+
+#: src/splent_io/splent_feature_files/services.py:41
+msgid "The file has no name."
+msgstr "El fichero no tiene nombre."
+
+#: src/splent_io/splent_feature_files/services.py:43
+msgid "The name of the file is too long."
+msgstr "El nombre del fichero es demasiado largo."
+
+#: src/splent_io/splent_feature_files/services.py:58
+#, python-format
+msgid "%(name)s is empty."
+msgstr "%(name)s está vacío."
+
+#: src/splent_io/splent_feature_files/services.py:67
+#, python-format
+msgid "The limit of files has been reached: %(count)s."
+msgstr "Se ha llegado al límite de ficheros, que es %(count)s."
+
+#: src/splent_io/splent_feature_files/services.py:90
+msgid "Its files can no longer be changed."
+msgstr "Sus ficheros ya no se pueden cambiar."
+
+#: src/splent_io/splent_feature_files/services.py:135
+#, python-format
+msgid "%(name)s is too large. The limit is %(size)s."
+msgstr "%(name)s ocupa demasiado. El límite es %(size)s."
+
+#: src/splent_io/splent_feature_files/services.py:143
+msgid "No file is taken here."
+msgstr "Aquí no se admite ningún fichero."
+
+#: src/splent_io/splent_feature_files/services.py:145
+#, python-format
+msgid "%(name)s is not of a type taken here: %(types)s."
+msgstr "%(name)s no es de un tipo admitido (%(types)s)."
+
+#: src/splent_io/splent_feature_files/templates/files/_panel.html:2
+msgid "Files"
+msgstr "Ficheros"
+
+#: src/splent_io/splent_feature_files/templates/files/_panel.html:12
+msgid "Open"
+msgstr "Abrir"
+
+#: src/splent_io/splent_feature_files/templates/files/_panel.html:13
+msgid "Download"
+msgstr "Descargar"
+
+#: src/splent_io/splent_feature_files/templates/files/_panel.html:23
+msgid "Add a file"
+msgstr "Añadir un fichero"
+
+#: src/splent_io/splent_feature_files/templates/files/_panel.html:26
+msgid "Upload"
+msgstr "Subir"
+
+#: src/splent_io/splent_feature_files/templates/files/_panel.html:31
+#, python-format
+msgid "Up to %(size)s"
+msgstr "Hasta %(size)s"
+
