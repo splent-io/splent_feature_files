@@ -11,6 +11,7 @@ import hashlib
 import os
 import re
 import secrets
+import shutil
 import time
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
@@ -69,6 +70,24 @@ def write(stream, limit: int | None = None) -> Stored:
         os.replace(part, path)
     after_transaction(db.session(), rollback=lambda: _remove(path))
     return Stored(key, size, digest.hexdigest())
+
+
+def copy(key: str) -> str:
+    """The same content under another key, which it answers. Undoing the
+    transaction takes it away."""
+    new = secrets.token_hex(16)
+    path = path_of(new)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    after_transaction(db.session(), rollback=lambda: _remove(path))
+    try:
+        # Nothing writes over a file, so two names of the same one will do.
+        os.link(path_of(key), path)
+        os.utime(path)  # new to the sweep
+    except FileNotFoundError:
+        raise
+    except OSError:
+        shutil.copyfile(path_of(key), path)
+    return new
 
 
 def discard(key: str, session) -> None:

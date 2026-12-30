@@ -8,6 +8,7 @@ import time
 import pytest
 from splent_framework.db import db
 from splent_framework.helpers.test_helpers_auth import login
+from splent_framework.targets import carry_targets, fingerprints
 from splent_io.splent_feature_auth.models import User
 from splent_io.splent_feature_files import store
 from splent_io.splent_feature_files.models import StoredFile
@@ -268,6 +269,44 @@ def test_nothing_is_final_until_the_whole_transaction_is(test_client, folder, st
             FilesService().attach(item, io.BytesIO(b"2"), "b.pdf")
         db.session.rollback()
         assert _on_disk(storage) == [kept] and _on_disk(storage, "trash") == []
+
+
+def test_a_new_version_takes_the_files_and_the_old_one_keeps_them(
+    test_client, folder, storage
+):
+    with test_client.application.app_context():
+        old, new = db.session.get(FilesFolder, folder), FilesFolder(owner="ada@us.es")
+        db.session.add(new)
+        files = FilesService()
+        file = files.attach(old, io.BytesIO(b"1"), "a.pdf")
+        db.session.commit()
+        carry_targets(old, new)
+        db.session.rollback()
+        assert _on_disk(storage) == [file.storage_key]
+
+        db.session.add(new)
+        db.session.flush()
+        carry_targets(old, new)
+        db.session.commit()
+        assert fingerprints(old) == fingerprints(new) != []
+        assert len(_on_disk(storage)) == 2
+        db.session.delete(old)
+        db.session.commit()
+        [left] = files.of(new)
+        with open(store.path_of(left.storage_key), "rb") as content:
+            assert content.read() == b"1"
+
+
+def test_what_was_closed_meanwhile_keeps_its_file(test_client, folder):
+    with test_client.application.app_context():
+        user = User.query.filter_by(email="ada@us.es").one()
+        item = db.session.get(FilesFolder, folder)
+        file = FilesService().attach(item, io.BytesIO(b"1"), "a.pdf")
+        item.closed = True
+        db.session.commit()
+        with pytest.raises(FileRefused, match="no longer"):
+            FilesService().remove(file, user)
+        assert StoredFile.query.count() == 1
 
 
 def test_an_account_that_goes_leaves_its_files(test_client, folder):

@@ -31,6 +31,19 @@ class StoredFile(TargetMixin, db.Model):
     )
     uploaded_at = db.Column(db.DateTime, nullable=False, default=utcnow)
 
+    def carried_to(self, item):
+        return StoredFile(
+            name=self.name,
+            size=self.size,
+            sha256=self.sha256,
+            storage_key=store.copy(self.storage_key),
+            uploaded_by=self.uploaded_by,
+            uploaded_at=self.uploaded_at,
+        ).point_at(item)
+
+    def fingerprint(self) -> str:
+        return f"{self.sha256} {self.name}"
+
     @property
     def mimetype(self) -> str:
         return mimetypes.guess_type(self.name)[0] or ""

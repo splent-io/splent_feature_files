@@ -4,9 +4,8 @@ import unicodedata
 from flask_babel import gettext as _
 from splent_framework.audit import record_event
 from splent_framework.db import db
-from splent_framework.locks import lock
 from splent_framework.sizes import format_size
-from splent_framework.targets import resolve_target, target_of
+from splent_framework.targets import changing, target_of
 
 from splent_io.splent_feature_files import store
 from splent_io.splent_feature_files.limits import OFFER, limits_of
@@ -83,11 +82,8 @@ class FilesService:
         """``attach`` for a person, one at a time for each thing, and saved.
         Whether they may is asked when their turn comes, so nothing gets in
         while the thing is being closed."""
-        key, id = target.key, target.id
-        with lock(f"files:{key}:{id}"):
-            target = resolve_target(key, id)
-            if target is None or not target.allows("edit", user):
-                raise FileRefused(_("Its files can no longer be changed."))
+        with changing(target.key, target.id) as target:
+            _still_open(target, user)
             try:
                 file = self.attach(target.item, stream, filename, user)
                 self._record("file.added", file)
@@ -97,10 +93,16 @@ class FilesService:
                 raise
         return file
 
-    def remove(self, file: StoredFile) -> None:
-        self._record("file.removed", file)
-        db.session.delete(file)
-        db.session.commit()
+    def remove(self, file: StoredFile, user) -> None:
+        """For a person, in the same queue as ``upload``."""
+        id = file.id
+        with changing(file.target_type, file.target_id) as target:
+            _still_open(target, user)
+            file = db.session.get(StoredFile, id)
+            if file is not None:
+                self._record("file.removed", file)
+                db.session.delete(file)
+                db.session.commit()
 
     @staticmethod
     def _record(action, file) -> None:
@@ -119,6 +121,11 @@ class FilesService:
             return [key for (key,) in db.session.query(column).filter(column.in_(keys))]
 
         return store.sweep(known, trash_days, dry_run)
+
+
+def _still_open(target, user) -> None:
+    if target is None or not target.allows("edit", user):
+        raise FileRefused(_("Its files can no longer be changed."))
 
 
 def clean_name(filename) -> str:

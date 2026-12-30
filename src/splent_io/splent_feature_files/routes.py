@@ -79,8 +79,11 @@ def delete(file_id):
     file = db.get_or_404(StoredFile, file_id)
     target = _target_or_abort(file.target_type, file.target_id, "edit")
     name = file.name
-    files.remove(file)
-    flash(_("%(name)s removed.", name=name), "success")
+    try:
+        files.remove(file, current_user._get_current_object())
+        flash(_("%(name)s removed.", name=name), "success")
+    except FileRefused as refused:
+        flash(str(refused), "danger")
     return _back_to(target)
 
 
