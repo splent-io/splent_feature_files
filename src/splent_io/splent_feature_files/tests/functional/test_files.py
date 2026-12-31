@@ -8,7 +8,7 @@ import time
 import pytest
 from splent_framework.db import db
 from splent_framework.helpers.test_helpers_auth import login
-from splent_framework.targets import carry_targets, fingerprints
+from splent_framework.targets import carry_targets, contents_of, fingerprints
 from splent_io.splent_feature_auth.models import User
 from splent_io.splent_feature_files import store
 from splent_io.splent_feature_files.models import StoredFile
@@ -369,3 +369,33 @@ def test_two_at_once_do_not_pass_the_limit(test_client, folder, terms):
     assert len(refused) == 5
     names = [name for _, name, _ in _files(test_client)]
     assert names == ["a.pdf", "a (2).pdf", "a (3).pdf"]
+
+
+# -- everything of somebody ----------------------------------------------------
+
+
+def test_what_each_one_uploaded(test_client, folder):
+    _as(test_client, "ada")
+    assert "You have not uploaded" in test_client.get("/attachments").text
+    _send(test_client, folder, name="Minutes_1.pdf")
+    _send(test_client, folder, b"other", name="photo.png")
+    page = test_client.get("/attachments").text
+    assert "Minutes_1.pdf" in page and "photo.png" in page
+    assert f"Folder {folder}" in page and f"/test-folders/{folder}" in page
+    page = test_client.get("/attachments?q=es_1").text
+    assert "Minutes_1.pdf" in page and "photo.png" not in page
+    # Of what they no longer see, nothing but that it is theirs.
+    _change(test_client, folder, owner="bob@us.es", public=False)
+    page = test_client.get("/attachments").text
+    assert "photo.png" in page and f"Folder {folder}" not in page
+    assert "download=1" not in page
+    _as(test_client, "bob")
+    assert "photo.png" not in test_client.get("/attachments").text
+
+
+def test_what_a_download_takes(test_client, folder):
+    _as(test_client, "ada")
+    _send(test_client, folder)
+    with test_client.application.app_context():
+        [(name, path)] = contents_of(db.session.get(FilesFolder, folder))
+        assert name == "a.pdf" and path.read_bytes() == b"hello"

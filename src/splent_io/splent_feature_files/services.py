@@ -29,6 +29,15 @@ class FilesService:
             .all()
         )
 
+    @staticmethod
+    def uploaded_by(user, words: str = ""):
+        """The query of what ``user`` uploaded, the latest first, with
+        ``words`` in its name."""
+        theirs = StoredFile.query.filter_by(uploaded_by=user.id)
+        for word in words.split():
+            theirs = theirs.filter(StoredFile.name.icontains(word, autoescape=True))
+        return theirs.order_by(StoredFile.uploaded_at.desc(), StoredFile.id.desc())
+
     def attach(self, item, stream, filename: str, user=None) -> StoredFile:
         """Give ``item`` a file, in the caller's transaction, whoever asks.
 

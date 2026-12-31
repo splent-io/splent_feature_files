@@ -1,0 +1,33 @@
+{% extends shell('app') %}
+
+{% block title %}{{ _('My files') }}{% endblock %}
+
+{% block content %}
+<h1 class="h2 mb-4">{{ _('My files') }}</h1>
+{{ flashes() }}
+<form class="d-flex flex-wrap gap-2 mb-4" role="search">
+    <input class="form-control w-auto" type="search" name="q" value="{{ words }}" aria-label="{{ _('Name') }}" placeholder="{{ _('Name') }}">
+    <button class="btn btn-outline-secondary" type="submit">{{ _('Search') }}</button>
+</form>
+{% if rows %}
+<div class="table-responsive mb-4">
+    <table class="table align-middle mb-0">
+        <thead><tr><th scope="col">{{ _('Name') }}</th><th scope="col">{{ _('Where') }}</th><th scope="col">{{ _('Size') }}</th><th scope="col">{{ _('Uploaded') }}</th><th scope="col"><span class="visually-hidden">{{ _('Actions') }}</span></th></tr></thead>
+        <tbody>
+            {% for file, target in rows %}
+            <tr>
+                <td class="fw-semibold text-break">{{ file.name }}</td>
+                <td class="text-break">{% if target %}{{ target.title }}{% endif %}</td>
+                <td class="text-nowrap">{{ file.size | filesize }}</td>
+                <td class="text-nowrap">{{ file.uploaded_at | time_tag }}</td>
+                <td>{% if target %}<div class="d-flex justify-content-end gap-2">{% if target.url %}<a class="btn btn-sm btn-outline-secondary" href="{{ target.url }}">{{ _('Go to it') }}</a>{% endif %}<a class="btn btn-sm btn-outline-secondary" href="{{ url_for('files.read', file_id=file.id, download=1) }}">{{ _('Download') }}</a></div>{% endif %}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{{ pager(page) }}
+{% else %}
+<div class="empty-state"><p class="empty-state__title">{{ _('There is nothing here.') if words else _('You have not uploaded any file yet.') }}</p></div>
+{% endif %}
+{% endblock %}

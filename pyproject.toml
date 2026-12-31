@@ -44,7 +44,7 @@ description = "The files of anything in the product: its owner says who sees the
 archetype = "full"
 
 [tool.splent.contract.provides]
-routes     = ["/attachments/<int:file_id>", "/attachments/<int:file_id>/delete", "/attachments/<key>/<int:item_id>"]
+routes     = ["/attachments", "/attachments/<int:file_id>", "/attachments/<int:file_id>/delete", "/attachments/<key>/<int:item_id>"]
 blueprints = ["files_bp"]
 models     = ["StoredFile"]
 commands   = ["sweep"]
@@ -64,7 +64,7 @@ signals  = ["user-deleting"]
 
 [tool.splent.contract.extensible]
 services  = ["FilesService"]
-templates = []
+templates = ["files/mine.html"]
 models    = ["StoredFile"]
 hooks     = ["target.page"]
 routes    = true

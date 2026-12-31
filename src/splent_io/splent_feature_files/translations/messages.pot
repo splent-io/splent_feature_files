@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-30 19:49+0000\n"
+"POT-Creation-Date: 2026-12-31 00:16+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,56 +17,62 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: src/splent_io/splent_feature_files/routes.py:48
+#: src/splent_io/splent_feature_files/__init__.py:30
+#: src/splent_io/splent_feature_files/templates/files/mine.html:3
+#: src/splent_io/splent_feature_files/templates/files/mine.html:6
+msgid "My files"
+msgstr ""
+
+#: src/splent_io/splent_feature_files/routes.py:49
 msgid "Choose a file first."
 msgstr ""
 
-#: src/splent_io/splent_feature_files/routes.py:53
+#: src/splent_io/splent_feature_files/routes.py:54
 #, python-format
 msgid "%(name)s added."
 msgstr ""
 
-#: src/splent_io/splent_feature_files/routes.py:83
+#: src/splent_io/splent_feature_files/routes.py:101
 #, python-format
 msgid "%(name)s removed."
 msgstr ""
 
-#: src/splent_io/splent_feature_files/routes.py:105
+#: src/splent_io/splent_feature_files/routes.py:125
 msgid "The file"
 msgstr ""
 
-#: src/splent_io/splent_feature_files/services.py:41
+#: src/splent_io/splent_feature_files/services.py:49
 msgid "The file has no name."
 msgstr ""
 
-#: src/splent_io/splent_feature_files/services.py:43
+#: src/splent_io/splent_feature_files/services.py:51
 msgid "The name of the file is too long."
 msgstr ""
 
-#: src/splent_io/splent_feature_files/services.py:58
+#: src/splent_io/splent_feature_files/services.py:66
 #, python-format
 msgid "%(name)s is empty."
 msgstr ""
 
-#: src/splent_io/splent_feature_files/services.py:67
+#: src/splent_io/splent_feature_files/services.py:75
 #, python-format
 msgid "The limit of files has been reached: %(count)s."
 msgstr ""
 
-#: src/splent_io/splent_feature_files/services.py:90
+#: src/splent_io/splent_feature_files/services.py:137
 msgid "Its files can no longer be changed."
 msgstr ""
 
-#: src/splent_io/splent_feature_files/services.py:135
+#: src/splent_io/splent_feature_files/services.py:151
 #, python-format
 msgid "%(name)s is too large. The limit is %(size)s."
 msgstr ""
 
-#: src/splent_io/splent_feature_files/services.py:143
+#: src/splent_io/splent_feature_files/services.py:159
 msgid "No file is taken here."
 msgstr ""
 
-#: src/splent_io/splent_feature_files/services.py:145
+#: src/splent_io/splent_feature_files/services.py:161
 #, python-format
 msgid "%(name)s is not of a type taken here: %(types)s."
 msgstr ""
@@ -80,6 +86,7 @@ msgid "Open"
 msgstr ""
 
 #: src/splent_io/splent_feature_files/templates/files/_panel.html:13
+#: src/splent_io/splent_feature_files/templates/files/mine.html:23
 msgid "Download"
 msgstr ""
 
@@ -94,5 +101,42 @@ msgstr ""
 #: src/splent_io/splent_feature_files/templates/files/_panel.html:31
 #, python-format
 msgid "Up to %(size)s"
+msgstr ""
+
+#: src/splent_io/splent_feature_files/templates/files/mine.html:9
+#: src/splent_io/splent_feature_files/templates/files/mine.html:15
+msgid "Name"
+msgstr ""
+
+#: src/splent_io/splent_feature_files/templates/files/mine.html:10
+msgid "Search"
+msgstr ""
+
+#: src/splent_io/splent_feature_files/templates/files/mine.html:15
+msgid "Where"
+msgstr ""
+
+#: src/splent_io/splent_feature_files/templates/files/mine.html:15
+msgid "Size"
+msgstr ""
+
+#: src/splent_io/splent_feature_files/templates/files/mine.html:15
+msgid "Uploaded"
+msgstr ""
+
+#: src/splent_io/splent_feature_files/templates/files/mine.html:15
+msgid "Actions"
+msgstr ""
+
+#: src/splent_io/splent_feature_files/templates/files/mine.html:23
+msgid "Go to it"
+msgstr ""
+
+#: src/splent_io/splent_feature_files/templates/files/mine.html:31
+msgid "There is nothing here."
+msgstr ""
+
+#: src/splent_io/splent_feature_files/templates/files/mine.html:31
+msgid "You have not uploaded any file yet."
 msgstr ""
 

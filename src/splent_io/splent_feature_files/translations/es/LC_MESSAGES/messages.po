@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-30 19:49+0000\n"
+"POT-Creation-Date: 2026-12-31 00:16+0000\n"
 "PO-Revision-Date: 2026-12-30 19:49+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -19,56 +19,62 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: src/splent_io/splent_feature_files/routes.py:48
+#: src/splent_io/splent_feature_files/__init__.py:30
+#: src/splent_io/splent_feature_files/templates/files/mine.html:3
+#: src/splent_io/splent_feature_files/templates/files/mine.html:6
+msgid "My files"
+msgstr "Mis ficheros"
+
+#: src/splent_io/splent_feature_files/routes.py:49
 msgid "Choose a file first."
 msgstr "Elige antes un fichero."
 
-#: src/splent_io/splent_feature_files/routes.py:53
+#: src/splent_io/splent_feature_files/routes.py:54
 #, python-format
 msgid "%(name)s added."
 msgstr "Se ha añadido %(name)s."
 
-#: src/splent_io/splent_feature_files/routes.py:83
+#: src/splent_io/splent_feature_files/routes.py:101
 #, python-format
 msgid "%(name)s removed."
 msgstr "Se ha quitado %(name)s."
 
-#: src/splent_io/splent_feature_files/routes.py:105
+#: src/splent_io/splent_feature_files/routes.py:125
 msgid "The file"
 msgstr "El fichero"
 
-#: src/splent_io/splent_feature_files/services.py:41
+#: src/splent_io/splent_feature_files/services.py:49
 msgid "The file has no name."
 msgstr "El fichero no tiene nombre."
 
-#: src/splent_io/splent_feature_files/services.py:43
+#: src/splent_io/splent_feature_files/services.py:51
 msgid "The name of the file is too long."
 msgstr "El nombre del fichero es demasiado largo."
 
-#: src/splent_io/splent_feature_files/services.py:58
+#: src/splent_io/splent_feature_files/services.py:66
 #, python-format
 msgid "%(name)s is empty."
 msgstr "%(name)s está vacío."
 
-#: src/splent_io/splent_feature_files/services.py:67
+#: src/splent_io/splent_feature_files/services.py:75
 #, python-format
 msgid "The limit of files has been reached: %(count)s."
 msgstr "Se ha llegado al límite de ficheros, que es %(count)s."
 
-#: src/splent_io/splent_feature_files/services.py:90
+#: src/splent_io/splent_feature_files/services.py:137
 msgid "Its files can no longer be changed."
 msgstr "Sus ficheros ya no se pueden cambiar."
 
-#: src/splent_io/splent_feature_files/services.py:135
+#: src/splent_io/splent_feature_files/services.py:151
 #, python-format
 msgid "%(name)s is too large. The limit is %(size)s."
 msgstr "%(name)s ocupa demasiado. El límite es %(size)s."
 
-#: src/splent_io/splent_feature_files/services.py:143
+#: src/splent_io/splent_feature_files/services.py:159
 msgid "No file is taken here."
 msgstr "Aquí no se admite ningún fichero."
 
-#: src/splent_io/splent_feature_files/services.py:145
+#: src/splent_io/splent_feature_files/services.py:161
 #, python-format
 msgid "%(name)s is not of a type taken here: %(types)s."
 msgstr "%(name)s no es de un tipo admitido (%(types)s)."
@@ -82,6 +88,7 @@ msgid "Open"
 msgstr "Abrir"
 
 #: src/splent_io/splent_feature_files/templates/files/_panel.html:13
+#: src/splent_io/splent_feature_files/templates/files/mine.html:23
 msgid "Download"
 msgstr "Descargar"
 
@@ -97,4 +104,41 @@ msgstr "Subir"
 #, python-format
 msgid "Up to %(size)s"
 msgstr "Hasta %(size)s"
+
+#: src/splent_io/splent_feature_files/templates/files/mine.html:9
+#: src/splent_io/splent_feature_files/templates/files/mine.html:15
+msgid "Name"
+msgstr "Nombre"
+
+#: src/splent_io/splent_feature_files/templates/files/mine.html:10
+msgid "Search"
+msgstr "Buscar"
+
+#: src/splent_io/splent_feature_files/templates/files/mine.html:15
+msgid "Where"
+msgstr "Dónde"
+
+#: src/splent_io/splent_feature_files/templates/files/mine.html:15
+msgid "Size"
+msgstr "Tamaño"
+
+#: src/splent_io/splent_feature_files/templates/files/mine.html:15
+msgid "Uploaded"
+msgstr "Subido"
+
+#: src/splent_io/splent_feature_files/templates/files/mine.html:15
+msgid "Actions"
+msgstr "Acciones"
+
+#: src/splent_io/splent_feature_files/templates/files/mine.html:23
+msgid "Go to it"
+msgstr "Ir"
+
+#: src/splent_io/splent_feature_files/templates/files/mine.html:31
+msgid "There is nothing here."
+msgstr "Aquí no hay nada."
+
+#: src/splent_io/splent_feature_files/templates/files/mine.html:31
+msgid "You have not uploaded any file yet."
+msgstr "Todavía no has subido ningún fichero."
 

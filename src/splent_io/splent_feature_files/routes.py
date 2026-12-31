@@ -1,14 +1,15 @@
 """Uploading, reading and removing a file. Whoever owns the thing it belongs
 to says who may: ``view`` to read it, ``edit`` to add or remove."""
 
-from flask import abort, current_app, flash, redirect, request
+from flask import abort, current_app, flash, redirect, render_template, request
 from flask_babel import gettext as _
 from flask_login import current_user, login_required
 from splent_framework.configuration.layers import from_environment
 from splent_framework.db import db
 from splent_framework.services.file_access import send_protected_file
 from splent_framework.services.service_locator import service_proxy
-from splent_framework.targets import resolve_target
+from splent_framework.pages import page_of
+from splent_framework.targets import resolve_target, resolve_targets
 
 from splent_io.splent_feature_files import files_bp, store
 from splent_io.splent_feature_files.limits import (
@@ -54,6 +55,22 @@ def upload(key, item_id):
     except FileRefused as refused:
         flash(str(refused), "danger")
     return _back_to(_target_or_abort(key, item_id))
+
+
+@files_bp.route("/attachments", methods=["GET"])
+@login_required
+def mine():
+    """What each one uploaded, wherever it is."""
+    words = request.args.get("q", "").strip()[:100]
+    page = page_of(files.uploaded_by(current_user, words))
+    targets = resolve_targets((f.target_type, f.target_id) for f in page.items)
+    rows = []
+    for file in page.items:
+        target = targets.get((file.target_type, file.target_id))
+        # Of a thing they no longer see, only that it is theirs.
+        seen = target if target and target.allows("view", current_user) else None
+        rows.append((file, seen))
+    return render_template("files/mine.html", page=page, rows=rows, words=words)
 
 
 @files_bp.route("/attachments/<int:file_id>", methods=["GET"])

@@ -26,6 +26,10 @@ The page of the thing calls the slot `target.page`, where the panel with its fil
 
 Neither feature imports the other. Without `files` in the product, the page has no panel.
 
+## Everything of somebody
+
+`/attachments` shows each person what they uploaded, wherever it is.
+
 ## Settings
 
 | Setting | Default | Means |
