@@ -1,5 +1,5 @@
-<section class="mb-4" aria-labelledby="files-title">
-    <h2 class="h5 mb-3" id="files-title">{{ _('Files') }}</h2>
+<section class="mb-4" aria-labelledby="files-title-{{ target.id }}">
+    <h2 class="h5 mb-3" id="files-title-{{ target.id }}">{{ _('Files') }}</h2>
     {% if files %}
     <ul class="list-group mb-3">
         {% for file in files %}
