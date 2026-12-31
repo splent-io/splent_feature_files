@@ -80,7 +80,7 @@ FILES_TRASH_DAYS = 30
 
 [tool.splent.config_schema]
 FILES_EXTENSIONS = { type = "list", pattern = "\\*|\\.?[A-Za-z0-9][A-Za-z0-9._-]*", bind = "derivation", help = "The types of file taken, as [\"pdf\", \"odt\"]. [\"*\"] takes any." }
-FILES_MAX_SIZE = { type = "size", front = "request_size", bind = "derivation", uvl = true, help = "Largest file, as 20M, 1G or a number of bytes. 0 means no limit." }
+FILES_MAX_SIZE = { type = "size", front = "request_size", bind = "derivation", help = "Largest file, as 20M, 1G or a number of bytes. 0 means no limit." }
 FILES_MAX_FILES = { type = "int", min = 1, bind = "derivation", help = "Most files a thing may have." }
 FILES_TRASH_DAYS = { type = "int", min = 0, bind = "deploy", help = "Days a deleted file can still be recovered from the trash." }
 
