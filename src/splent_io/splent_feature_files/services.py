@@ -4,39 +4,39 @@ import unicodedata
 from flask_babel import gettext as _
 from splent_framework.audit import record_event
 from splent_framework.db import db
+from splent_framework.services.BaseService import BaseService
 from splent_framework.sizes import format_size
 from splent_framework.targets import changing, target_of
 
 from splent_io.splent_feature_files import store
 from splent_io.splent_feature_files.limits import OFFER, limits_of
 from splent_io.splent_feature_files.models import NAME_LENGTH, StoredFile
+from splent_io.splent_feature_files.repositories import FileRepository
+
+_files = FileRepository()
 
 
 class FileRefused(ValueError):
     """A file that is not taken, with the reason in words for its sender."""
 
 
-class FilesService:
+class FilesService(BaseService):
     """The files of anything that offers ``files``."""
 
     FileRefused = FileRefused
 
+    def __init__(self):
+        super().__init__(_files)
+
     def of(self, item) -> list[StoredFile]:
         """The files of ``item``, the oldest first."""
-        return (
-            StoredFile.query.filter(StoredFile.about(item))
-            .order_by(StoredFile.id)
-            .all()
-        )
+        return self.repository.of(item)
 
     @staticmethod
     def uploaded_by(user, words: str = ""):
         """The query of what ``user`` uploaded, the latest first, with
         ``words`` in its name."""
-        theirs = StoredFile.query.filter_by(uploaded_by=user.id)
-        for word in words.split():
-            theirs = theirs.filter(StoredFile.name.icontains(word, autoescape=True))
-        return theirs.order_by(StoredFile.uploaded_at.desc(), StoredFile.id.desc())
+        return _files.uploaded_by(user.id, words)
 
     def attach(self, item, stream, filename: str, user=None) -> StoredFile:
         """Give ``item`` a file, in the caller's transaction, whoever asks.
@@ -107,7 +107,7 @@ class FilesService:
         id = file.id
         with changing(file.target_type, file.target_id) as target:
             _still_open(target, user)
-            file = db.session.get(StoredFile, id)
+            file = self.get_by_id(id)
             if file is not None:
                 self._record("file.removed", file)
                 db.session.delete(file)
@@ -125,11 +125,7 @@ class FilesService:
 
     @staticmethod
     def sweep(trash_days: int, dry_run: bool = False) -> dict:
-        def known(keys):
-            column = StoredFile.storage_key
-            return [key for (key,) in db.session.query(column).filter(column.in_(keys))]
-
-        return store.sweep(known, trash_days, dry_run)
+        return store.sweep(_files.known_keys, trash_days, dry_run)
 
     @staticmethod
     def export(user) -> list[dict]:

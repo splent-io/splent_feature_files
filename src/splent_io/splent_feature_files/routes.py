@@ -5,7 +5,6 @@ from flask import abort, current_app, flash, redirect, render_template, request
 from flask_babel import gettext as _
 from flask_login import current_user, login_required
 from splent_framework.configuration.layers import from_environment
-from splent_framework.db import db
 from splent_framework.services.file_access import send_protected_file
 from splent_framework.services.service_locator import service_proxy
 from splent_framework.pages import page_of
@@ -17,7 +16,6 @@ from splent_io.splent_feature_files.limits import (
     REQUEST_MARGIN,
     product_limits,
 )
-from splent_io.splent_feature_files.models import StoredFile
 from splent_io.splent_feature_files.services import FileRefused, too_large
 
 files = service_proxy("FilesService")
@@ -75,7 +73,7 @@ def mine():
 
 @files_bp.route("/attachments/<int:file_id>", methods=["GET"])
 def read(file_id):
-    file = db.session.get(StoredFile, file_id)
+    file = files.get_by_id(file_id)
     target = file and file.target
     if target is None or not target.allows("view", current_user):
         # The same for a file that is not there, which this does not tell.
@@ -93,7 +91,7 @@ def read(file_id):
 @files_bp.route("/attachments/<int:file_id>/delete", methods=["POST"])
 @login_required
 def delete(file_id):
-    file = db.get_or_404(StoredFile, file_id)
+    file = files.get_or_404(file_id)
     target = _target_or_abort(file.target_type, file.target_id, "edit")
     name = file.name
     try:
