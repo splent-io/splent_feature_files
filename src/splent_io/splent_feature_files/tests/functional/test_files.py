@@ -1,6 +1,7 @@
 """The files of a thing: its owner decides, and the disk follows the database."""
 
 import io
+import json
 import os
 import threading
 import time
@@ -9,6 +10,8 @@ import pytest
 from splent_framework.db import db
 from splent_framework.helpers.test_helpers_auth import login
 from splent_framework.targets import carry_targets, contents_of, fingerprints
+
+from splent_io.splent_feature_auth.account_data import export_account
 from splent_io.splent_feature_auth.models import User
 from splent_io.splent_feature_files import store
 from splent_io.splent_feature_files.models import StoredFile
@@ -399,3 +402,18 @@ def test_what_a_download_takes(test_client, folder):
     with test_client.application.app_context():
         [(name, path)] = contents_of(db.session.get(FilesFolder, folder))
         assert name == "a.pdf" and path.read_bytes() == b"hello"
+
+
+def _export(client, email):
+    """What the account of ``email`` downloads, once it is JSON."""
+    with client.application.app_context():
+        user = User.query.filter_by(email=email).one()
+        return json.loads(json.dumps(export_account(user)))
+
+
+def test_the_export_has_what_they_uploaded(test_client, folder, storage):
+    _as(test_client, "ada")
+    _send(test_client, folder)
+    [mine] = _export(test_client, "ada@us.es")["files"]
+    assert (mine["name"], mine["size"]) == ("a.pdf", 5)
+    assert "storage_key" not in mine

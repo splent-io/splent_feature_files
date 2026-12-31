@@ -131,6 +131,20 @@ class FilesService:
 
         return store.sweep(known, trash_days, dry_run)
 
+    @staticmethod
+    def export(user) -> list[dict]:
+        """What files somebody uploaded, not what is in them."""
+        return [
+            {
+                "name": file.name,
+                "size": file.size,
+                "sha256": file.sha256,
+                "uploaded_at": file.uploaded_at,
+                "of": file.target and file.target.title,
+            }
+            for file in FilesService.uploaded_by(user)
+        ]
+
 
 def _still_open(target, user) -> None:
     if target is None or not target.allows("edit", user):

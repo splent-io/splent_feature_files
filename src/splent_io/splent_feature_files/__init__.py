@@ -10,6 +10,7 @@ from pathlib import Path
 from flask_babel import lazy_gettext as _l
 from splent_framework.blueprints.base_blueprint import create_blueprint
 from splent_framework.nav.menu_registry import register_menu_item
+from splent_framework.optional import optional_module
 from splent_framework.services.service_locator import register_service
 from splent_framework.targets import register_content, target_of
 
@@ -36,6 +37,9 @@ def init_feature(app):
     # Before CSRF's check, which reads the form: the framework adds it after
     # the features.
     app.before_request(cap_the_upload)
+    account_data = optional_module("splent_io.splent_feature_auth.account_data")
+    if account_data is not None:
+        account_data.register_account_exporter("files", FilesService().export)
 
 
 def _held(item):
