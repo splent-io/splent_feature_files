@@ -37,7 +37,7 @@ def _target_or_abort(key, id, action="view"):
 
 
 def _back_to(target):
-    return redirect(target.url or "/")
+    return redirect(target.url or f"{request.script_root}/")
 
 
 @files_bp.route("/attachments/<key>/<int:item_id>", methods=["POST"])
